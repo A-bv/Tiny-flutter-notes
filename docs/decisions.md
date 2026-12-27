@@ -76,11 +76,4 @@ a deletion made on another device does not propagate here, because that
 needs server-side tombstones or version vectors. There are no edit
 conflicts to merge either. A note is immutable once created (only its sync
 status changes), so nothing on the device competes with the server.
-Both are honest limits for a two-screen showcase, stated in the README
-rather than hidden.
-
-## Already covered in the README
-
-The headline trade-offs (Riverpod over Bloc, why Drift, why a fake
-backend, the no-conflict additive sync) live in the [README](../README.md)
-because they are part of the pitch, not the back office.
+Both are honest limits for a two-screen showcase.
