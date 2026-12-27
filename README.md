@@ -156,9 +156,7 @@ Most of the app was written test-first, in small steps you can follow in the git
 
 **Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
 
-- **Works:** a screen reader announces the banners, and the icon buttons have spoken names.
-- **To fix:** the app stays in portrait.
-- **Not checked:** contrast, large text, keyboard use and Reduce Motion.
+**To reach 2/3:** check contrast, large text, keyboard use and the other criteria on screen.
 
 ## Author
 
