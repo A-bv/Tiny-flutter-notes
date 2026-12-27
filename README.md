@@ -29,12 +29,7 @@ By default the server is simulated, so the app runs with no setup. You can also 
 
 ## Architecture
 
-The app follows MVVM with a Repository, the architecture [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends. Each of its four parts has its own responsibility:
-
-- **Model:** the data the app works with.
-- **View:** what the user sees.
-- **ViewModel:** the logic behind a screen.
-- **Repository:** the one place that reads and saves the data.
+The app follows MVVM with a Repository, the architecture [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
@@ -46,6 +41,8 @@ The app follows MVVM with a Repository, the architecture [Flutter's guide](https
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
+
+MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen). The **Repository** is the one place that reads and saves the data.
 
 <details>
 <summary><b>Built with</b></summary>
