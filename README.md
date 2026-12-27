@@ -29,21 +29,18 @@ By default the server is simulated, so the app runs with no setup. You can also 
 
 ## Architecture
 
-The app follows MVVM (Model, View, ViewModel) with a Repository, as the official [Flutter architecture guide](https://docs.flutter.dev/app-architecture/guide) describes it:
+The app follows MVVM with a Repository, the architecture [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends. Each of its four parts has its own responsibility:
 
-- **Model:** the data.
-- **View:** UI elements that show the data and send the user's actions to their ViewModel.
-- **ViewModel:** gets the data, holds the screen's state and handles the logic behind its UI elements.
-  - e.g. `NotesListViewModel` holds the list's notes and deletes the one the user removes.
-- **Repository:** gets and saves the data for the ViewModels, and decides where: on the device, on a server or both.
-
-On the diagram, the Screens are the Views.
+- **Model:** the data the app works with.
+- **View:** what the user sees.
+- **ViewModel:** the logic behind a screen.
+- **Repository:** the one place that reads and saves the data.
 
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Screens and feeds the Connection monitor. Screens send actions to the ViewModel, which reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel and watch the Connection monitor and the Repository. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -53,70 +50,59 @@ On the diagram, the Screens are the Views.
 <details>
 <summary><b>Built with</b></summary>
 
-| Role | Kind | Name |
-| --- | --- | --- |
-| App | `LIBRARY` | dependency injection library: [Riverpod](https://pub.dev/packages/flutter_riverpod), with [riverpod_annotation](https://pub.dev/packages/riverpod_annotation) |
-| ViewModel | `LIBRARY` | state library: Riverpod too |
-| Repository | `LIBRARY` | [uuid](https://pub.dev/packages/uuid), for a note's id |
-| Local store | `LIBRARY` | database library: [Drift](https://pub.dev/packages/drift), with [drift_flutter](https://pub.dev/packages/drift_flutter) |
-| Connection monitor | `LIBRARY` | connectivity library: [connectivity_plus](https://pub.dev/packages/connectivity_plus) |
-| Service | `LIBRARY` | HTTP library: [dio](https://pub.dev/packages/dio) |
-| Web API | `EXTERNAL` | a notes server of your own, given with `API_URL` |
+| Part | Name | Used for | From |
+| --- | --- | --- | --- |
+| App, ViewModel | [Riverpod](https://pub.dev/packages/flutter_riverpod) | dependency injection and screen updates | Community |
+| Repository | [uuid](https://pub.dev/packages/uuid) | a unique id for each note | Community |
+| Local store | [Drift](https://pub.dev/packages/drift) | the database | Community |
+| Connection monitor | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | noticing a lost connection | Community |
+| Service | [dio](https://pub.dev/packages/dio) | the calls to the server | Community |
+| Web API | [a server of your own](docs/server-contract.md), simulated by default | the synced notes | You |
 
 </details>
+
 <details>
 <summary><b>Architecture alternatives</b></summary>
 
-- **Views without ViewModels** keep a screen's state and logic inside the screen, with `setState`. Here a save can fail and the list can be loading or in error, so this logic sits in ViewModels, which tests run with no UI.
-- **Server first** reads from the server and caches its answers. Here the Local store is the source of truth, so the app works with no network.
-- **Clean Architecture** adds extra layers between the ViewModels and the Repository. Here each action is one Repository call, so these layers would have no work to do.
+- **Views without ViewModels:** fewer files, but the logic can't be tested without the screen.
+- **BLoC:** another common choice in Flutter, with more code to write for each screen.
+- **Server first:** simpler, but no note could be saved without a connection.
+- **Clean Architecture:** an extra layer between the ViewModels and the Repository, which would mostly pass calls along.
 
 </details>
 
-### Workflow
+<details>
+<summary><b>Example workflow: writing a note with no connection</b></summary>
 
-- **Save:** the screen asks its ViewModel, which asks the Repository to save the note in the Local store as pending.
-  - e.g. `NoteRepository.createNote`.
-- **Sync:** when the Connection monitor says the device is online, the Repository sends the pending notes to the Web API through the Service and marks them synced.
-  - e.g. `NoteRepository.syncPending`.
+1. The user writes a note and taps "Save". The **View** tells its **ViewModel**.
+2. The **ViewModel** asks the **Repository** to save the note.
+3. The **Repository** saves it in the **Local store**. The list shows it as "Pending sync".
+4. The connection comes back. The **Connection monitor** tells the **Repository**.
+5. The **Repository** sends the note through the **Service**, which calls the **Web API**.
+6. The **Repository** marks the note as sent. The list shows it as "Synced".
 
-### Presentation
+</details>
 
-- **Navigation:** `Navigator` opens the new-note screen from the list, and closes it when the note is saved.
-- **Banners:** the list watches the Connection monitor and the Repository's sync errors directly, with no ViewModel.
+## Technical choices
 
-### Logic
+### Offline first
 
-- **Riverpod:** each ViewModel is a Riverpod notifier, and its screen rebuilds when its state changes.
-- **States:** a ViewModel's state is an `AsyncValue`, which is loading, an error or the data, and its screen reacts to each one.
-  - e.g. the new-note screen shows a message when a save fails.
-- **Dependency injection:** Riverpod providers create the Repository, the Local store, the Service and the Connection monitor, so a fake can replace each one.
-  - e.g. `data/providers.dart`.
+The app saves on the device first, and talks to the server later.
 
-### Networking
+- **How:** the screens show what is in the **Local store**. When there is a connection, the **Repository** sends the changes to the server and fetches what is missing.
+- **Why:** the user can keep working without a connection.
 
-- **Two Services:** an in-memory fake and a dio client share one interface, so the Repository works with either.
-  - e.g. `NoteApi`, with `FakeNoteApi` and `HttpNoteApi`.
-- **Errors:** the dio client turns each failure into one type of error, with a message for the user, which the sync banner shows.
-  - e.g. `ApiException`: no connection, a timeout, a refused request.
-- **Timeout:** a stalled request ends with an error, so a sync does not hang.
-  - e.g. 5 seconds to connect, 5 seconds for an answer.
-- **Connection monitor:** it holds whether the device is online, and the App feeds it what the device reports.
-  - e.g. `feedConnectivity`, called in `main()`.
+### Screens
 
-### Persistence
+- **Riverpod:** a screen redraws when the data in its **ViewModel** changes.
+- **Drift:** the database tells the app when its data changes, e.g. the list updates by itself when a note is synced.
 
-- **Drift:** a typed SQLite database. The Repository watches a query, so the list refreshes when a note is saved, synced or deleted.
+### Dependency injection
 
-### Data
+An object receives what it needs, instead of creating it.
 
-- **Models:** a note has three: a networking model as the Web API sends it, a domain model as the Screens show it, and a persistence model as the Local store saves it.
-  - e.g. `NoteDto`, `Note` and `LocalNote`.
-- **Deletes:** a deleted note stays in the Local store, marked for deletion, until a sync has removed it from the server.
-- **Pull:** each sync also saves the server's notes that the device has never seen.
-- **Retry:** a note that stays pending is sent again at the next save, delete, reconnection or launch.
-- **One sync at a time:** sync passes run one after another, so two syncs never upload the same note at the same time.
-- **Sync errors:** a note the server refuses stays pending and does not block the others.
+- **How:** Riverpod creates the shared parts. It gives the services to the **Repository**, and the **Repository** to the **ViewModels**.
+- **Why:** the screens share the same data. Tests can replace a real service with a fake one.
 
 ## Tests
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1040" width="920" height="1040" role="img" aria-labelledby="title desc">
   <title id="title">Field Notes architecture</title>
-  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. When the app starts, the App starts the Screens and feeds the Connection monitor. Screens send actions to the ViewModel, which reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.</desc>
+  <desc id="desc">How the app is built, one block per layer, with arrows from each part to the parts it uses. When the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel and watch the Connection monitor and the Repository. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.</desc>
   <style>
     .bg { fill: #ffffff; }
     .band { fill: #f3f5f8; }
@@ -31,7 +31,7 @@
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="920" height="1040"/>
   <text class="hl" x="16" y="38">Field Notes · MVVM architecture</text>
-  <text class="story" x="16" y="62">A screen sends what the user does to its ViewModel, which saves through the Repository: on the device first, then on the server.</text>
+  <text class="story" x="16" y="62">The app is split into layers, each with its own job.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
   <path class="card" d="M618,94 V103 A13,5 0 0 0 644,103 V94"/><ellipse class="store-top" cx="631" cy="94" rx="13" ry="5"/><text class="lg" x="654" y="102">keeps data</text>
@@ -66,22 +66,22 @@
   <rect class="h-c2" x="108" y="221" width="4" height="110" rx="2"/>
   <text class="nm" x="124" y="240">App</text>
   <rect class="go" x="368" y="226" width="54" height="18" rx="9"/><text class="go-t" x="395" y="238.8" text-anchor="middle" textLength="36">START</text>
-  <text class="ds" x="124" y="260">Starts the app and creates its parts.</text>
+  <text class="ds" x="124" y="260">Creates the app's shared parts.</text>
   <rect class="pill p-kb" x="124" y="269.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="281" textLength="36.5">FILES</text><text class="tn" x="182.5" y="281">main.dart</text>
   <rect class="pill p-kb" x="124" y="289.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="301" textLength="36.5">FILES</text><text class="tn" x="182.5" y="301">data/providers.dart</text>
-  <rect class="pill p-kp" x="124" y="309.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="321" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="321">dependency injection library</text>
+  <rect class="pill p-kp" x="124" y="309.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="321" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="321">Riverpod</text>
   <rect class="card" x="108" y="418" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c3" x="108" y="421" width="4" height="90" rx="2"/>
-  <text class="nm" x="124" y="440">Screens</text>
-  <text class="ds" x="124" y="460">Show content and open the next screen.</text>
+  <text class="nm" x="124" y="440">Views</text>
+  <text class="ds" x="124" y="460">Show the data and react to the user's taps.</text>
   <rect class="pill p-kb" x="124" y="469.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="481" textLength="36.5">FILES</text><text class="tn" x="182.5" y="481">ui/*/name_view.dart</text>
-  <rect class="pill p-kp" x="124" y="489.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="501" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="501">Flutter, Navigator</text>
+  <rect class="pill p-kp" x="124" y="489.5" width="78.9" height="16" rx="8"/><text class="k kp" x="131" y="501" textLength="64.9">FRAMEWORK</text><text class="tn" x="210.9" y="501">Flutter</text>
   <rect class="card" x="108" y="598" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c6" x="108" y="601" width="4" height="90" rx="2"/>
   <text class="nm" x="124" y="620">ViewModel</text>
-  <text class="ds" x="124" y="640">Holds one screen's logic and state.</text>
+  <text class="ds" x="124" y="640">Handles the logic behind one screen.</text>
   <rect class="pill p-kb" x="124" y="649.5" width="50.5" height="16" rx="8"/><text class="k kb" x="131" y="661" textLength="36.5">FILES</text><text class="tn" x="182.5" y="661">ui/*/name_viewmodel.dart</text>
-  <rect class="pill p-kp" x="124" y="669.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="681" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="681">state library</text>
+  <rect class="pill p-kp" x="124" y="669.5" width="64.7" height="16" rx="8"/><text class="k kp" x="131" y="681" textLength="50.7">LIBRARY</text><text class="tn" x="196.7" y="681">Riverpod</text>
   <rect class="card" x="108" y="778" width="324" height="76" rx="10" filter="url(#sh)"/>
   <rect class="h-c1" x="108" y="781" width="4" height="70" rx="2"/>
   <text class="nm" x="124" y="800">Repository</text>
@@ -91,19 +91,19 @@
   <ellipse class="store-top" cx="730.0" cy="230" rx="162.0" ry="12"/>
   <text class="nm" x="584" y="254">Local store</text>
   <text class="ds" x="584" y="274">Keeps saved data on the device.</text>
-  <rect class="pill p-kp" x="584" y="283.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="295" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="295">database library</text>
+  <rect class="pill p-kp" x="584" y="283.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="295" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="295">Drift</text>
   <rect class="pill p-kb" x="584" y="303.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="315" textLength="36.5">FILES</text><text class="tn" x="642.5" y="315">data/services/name_service.dart</text>
   <rect class="card" x="568" y="412" width="324" height="96" rx="10" filter="url(#sh)"/>
   <text class="nm" x="584" y="434">Connection monitor</text>
   <text class="ds" x="584" y="454">Tells whether the device is online.</text>
   <rect class="pill p-kb" x="584" y="463.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="475" textLength="36.5">FILES</text><text class="tn" x="642.5" y="475">data/services/name_service.dart</text>
-  <rect class="pill p-kp" x="584" y="483.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="495" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="495">connectivity library</text>
+  <rect class="pill p-kp" x="584" y="483.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="495" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="495">connectivity_plus</text>
   <rect class="card" x="568" y="556" width="324" height="96" rx="10" filter="url(#sh)"/>
   <rect class="h-c0" x="568" y="559" width="4" height="90" rx="2"/>
   <text class="nm" x="584" y="578">Service</text>
   <text class="ds" x="584" y="598">Calls the API and decodes its answers.</text>
   <rect class="pill p-kb" x="584" y="607.5" width="50.5" height="16" rx="8"/><text class="k kb" x="591" y="619" textLength="36.5">FILES</text><text class="tn" x="642.5" y="619">data/services/name_api.dart</text>
-  <rect class="pill p-kp" x="584" y="627.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="639" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="639">HTTP library</text>
+  <rect class="pill p-kp" x="584" y="627.5" width="64.7" height="16" rx="8"/><text class="k kp" x="591" y="639" textLength="50.7">LIBRARY</text><text class="tn" x="656.7" y="639">dio</text>
   <rect class="card" x="568" y="736" width="324" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="584" y="758">Web API</text>
   <text class="ds" x="584" y="778">Provides the data, as JSON over HTTPS.</text>
@@ -111,19 +111,23 @@
   <path class="link dash c2" d="M383.4,334.0 L383.4,354.0 M383.4,374.0 L383.4,418.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="383.4" cy="334.0" r="3.2"/>
   <path class="link dash c2" d="M432.0,276.0 C523.9,276.0 523.9,337.6 523.9,399.3 M523.9,419.3 C523.9,430.0 523.9,440.8 568.0,440.8" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="276.0" r="3.2"/>
   <path class="link c3" d="M383.4,514.0 L383.4,534.0 M383.4,554.0 L383.4,598.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="383.4" cy="514.0" r="3.2"/>
+  <path class="link c3" d="M432.0,466.0 L477.0,466.0 M523.0,466.0 L568.0,466.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="466.0" r="3.2"/>
   <path class="link c6" d="M383.4,694.0 L383.4,714.0 M383.4,734.0 L383.4,778.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="383.4" cy="694.0" r="3.2"/>
   <path class="link c1" d="M432.0,793.2 C459.2,793.2 459.2,587.9 459.2,382.5 M459.2,362.5 C459.2,317.8 459.2,273.0 568.0,273.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="793.2" r="3.2"/>
   <path class="link c1" d="M432.0,816.0 C534.3,816.0 534.3,672.3 534.3,528.5 M534.3,508.5 C534.3,496.3 534.3,484.0 568.0,484.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="816.0" r="3.2"/>
   <path class="link c1" d="M432.0,838.8 C486.4,838.8 486.4,785.1 486.4,731.4 M486.4,711.4 C486.4,657.7 486.4,604.0 568.0,604.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="838.8" r="3.2"/>
   <path class="link c0" d="M843.4,652.0 L843.4,672.0 M843.4,692.0 L843.4,736.0" marker-end="url(#a-c0)"/><circle class="start h-c0" cx="843.4" cy="652.0" r="3.2"/>
+  <path class="link c3" d="M108.0,475.6 C34.6,475.6 52.9,555.7 52.9,635.8 M52.9,655.8 C52.9,735.9 34.6,816.0 108.0,816.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="475.6" r="3.2"/>
   <text class="lbl t-c2" x="383.4" y="367.6" text-anchor="middle">starts</text>
   <rect class="lbl-bg" x="503.9" y="399.3" width="40.0" height="20.0"/><text class="lbl t-c2" x="523.9" y="412.9" text-anchor="middle">feeds</text>
   <text class="lbl t-c3" x="383.4" y="547.6" text-anchor="middle">send actions</text>
+  <rect class="lbl-bg" x="477.0" y="457.0" width="46.0" height="18"/><text class="lbl t-c3" x="500.0" y="469.6" text-anchor="middle">watch</text>
   <text class="lbl t-c6" x="383.4" y="727.6" text-anchor="middle">reads and saves</text>
   <rect class="lbl-bg" x="409.2" y="362.5" width="100.0" height="20.0"/><text class="lbl t-c1" x="459.2" y="376.1" text-anchor="middle">reads and writes</text>
   <rect class="lbl-bg" x="511.3" y="508.5" width="46.0" height="20.0"/><text class="lbl t-c1" x="534.3" y="522.1" text-anchor="middle">checks</text>
   <rect class="lbl-bg" x="466.4" y="711.4" width="40.0" height="20.0"/><text class="lbl t-c1" x="486.4" y="725.0" text-anchor="middle">syncs</text>
   <text class="lbl t-c0" x="843.4" y="685.6" text-anchor="middle">HTTPS</text>
+  <rect class="lbl-bg" x="32.9" y="635.8" width="40.0" height="20.0"/><text class="lbl t-c3" x="52.9" y="649.4" text-anchor="middle">watch</text>
   <rect class="band" x="16" y="904" width="888" height="120" rx="14"/>
   <text class="layer" x="32" y="926">PLATFORM</text>
   <text class="sub" x="125.6" y="926">what everything above is written in and runs on</text>
@@ -133,7 +137,7 @@
   <rect class="pill p-ko" x="40.0" y="989.5" width="71.8" height="16" rx="8"/><text class="k ko" x="47.0" y="1001" textLength="57.8">LANGUAGE</text><text class="tn" x="119.8" y="1001">Dart</text>
   <rect class="card" x="318.7" y="938" width="282.7" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="334.7" y="960">Flutter</text>
-  <text class="ds" x="334.7" y="980">Builds the iPhone and Android screens.</text>
+  <text class="ds" x="334.7" y="980">Builds the iOS and Android screens.</text>
   <rect class="pill p-kp" x="334.7" y="989.5" width="78.9" height="16" rx="8"/><text class="k kp" x="341.7" y="1001" textLength="64.9">FRAMEWORK</text><text class="tn" x="421.6" y="1001">Flutter</text>
   <rect class="card" x="613.3" y="938" width="282.7" height="76" rx="10" filter="url(#sh)"/>
   <text class="nm" x="629.3" y="960">Flutter SDK</text>
