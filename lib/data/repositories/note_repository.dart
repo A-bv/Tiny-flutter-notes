@@ -153,7 +153,8 @@ class NoteRepository {
     } on Object {
       // Anything unexpected (a database fault, a bug) must not become an
       // uncaught async error. Surface a generic message and retry later.
-      failure = 'Sync failed. It will retry.';
+      failure =
+          'Sync failed. It will retry when you reconnect or make a change.';
     }
     _report(failure);
   }
