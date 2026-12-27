@@ -101,4 +101,33 @@ void main() {
     await tester.pump();
     expect(vm.saved, [longNote]);
   });
+
+  testWidgets('a short landscape screen keeps Save reachable', (tester) async {
+    // The little height left by landscape with the keyboard open.
+    await tester.binding.setSurfaceSize(const Size(700, 240));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final vm = _RecordingViewModel();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [noteCreateViewModelProvider.overrideWith(() => vm)],
+        child: const MaterialApp(home: NoteCreateView()),
+      ),
+    );
+
+    final longNote = List<String>.filled(
+      200,
+      'a long line of note text',
+    ).join('\n');
+    await tester.enterText(find.byType(TextField), longNote);
+    await tester.pump();
+
+    // No overflow, and the footer keeps Save on screen and tappable rather
+    // than letting the long note push it off the bottom.
+    expect(tester.takeException(), isNull);
+    expect(saveButton(tester).onPressed, isNotNull);
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+    expect(vm.saved, [longNote]);
+  });
 }
