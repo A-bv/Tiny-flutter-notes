@@ -75,4 +75,30 @@ void main() {
 
     expect(vm.saved, ['Buy milk']);
   });
+
+  testWidgets('a long note keeps Save on screen', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final vm = _RecordingViewModel();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [noteCreateViewModelProvider.overrideWith(() => vm)],
+        child: const MaterialApp(home: NoteCreateView()),
+      ),
+    );
+
+    final longNote = List<String>.filled(
+      200,
+      'a long line of note text',
+    ).join('\n');
+    await tester.enterText(find.byType(TextField), longNote);
+    await tester.pump();
+
+    // The field scrolls instead of overflowing, so Save stays reachable.
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+    expect(vm.saved, [longNote]);
+  });
 }

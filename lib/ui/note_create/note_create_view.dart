@@ -56,13 +56,19 @@ class _NoteCreateViewState extends ConsumerState<NoteCreateView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextField(
-              controller: _controller,
-              autofocus: true,
-              maxLines: null,
-              decoration: const InputDecoration(
-                hintText: 'Write a note…',
-                border: OutlineInputBorder(),
+            // Fill the space between the app bar and Save, and scroll inside
+            // once the note is long, so Save stays on screen.
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                autofocus: true,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                decoration: const InputDecoration(
+                  hintText: 'Write a note…',
+                  border: OutlineInputBorder(),
+                ),
               ),
             ),
             const SizedBox(height: 16),
