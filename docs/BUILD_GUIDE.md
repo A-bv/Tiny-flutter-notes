@@ -28,7 +28,7 @@ Hold this mental model before any code:
                            └────────────┘
 ```
 
-Three rules make this clean architecture, and everything serves them:
+Three rules keep the layers clean, and everything serves them:
 
 1. **The database is the source of truth.** The screen never reads the
    network directly. It *watches* the local database. That's what makes
