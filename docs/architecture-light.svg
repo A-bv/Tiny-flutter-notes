@@ -30,7 +30,7 @@
   </style>
   <defs><marker id="a-c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a-c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="h-c6" d="M0,0 L10,5 L0,10 z"/></marker><filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#1f2328" flood-opacity="0.07"/></filter></defs>
   <rect class="bg" x="0" y="0" width="920" height="1040"/>
-  <text class="hl" x="16" y="38">Field Notes · MVVM architecture</text>
+  <text class="hl" x="16" y="38">Field Notes · Flutter app · MVVM architecture</text>
   <text class="story" x="16" y="62">The app is split into layers, each with its own job.</text>
   <path class="link c3" d="M16,98 L64,98" marker-end="url(#a-c3)"/><text class="lg" x="74" y="102">A uses B, in the color of A's card</text>
   <path class="link dash c2" d="M318,98 L366,98" marker-end="url(#a-c2)"/><text class="lg" x="376" y="102">A sets up B when the app starts</text>
@@ -109,23 +109,23 @@
   <text class="ds" x="584" y="778">Provides the data, as JSON over HTTPS.</text>
   <rect class="pill p-kn" x="584" y="787.5" width="71.8" height="16" rx="8"/><text class="k kn" x="591" y="799" textLength="57.8">EXTERNAL</text><text class="tn" x="663.8" y="799">remote server</text>
   <path class="link dash c2" d="M383.4,334.0 L383.4,354.0 M383.4,374.0 L383.4,418.0" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="383.4" cy="334.0" r="3.2"/>
-  <path class="link dash c2" d="M432.0,276.0 C523.9,276.0 523.9,337.6 523.9,399.3 M523.9,419.3 C523.9,430.0 523.9,440.8 568.0,440.8" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="276.0" r="3.2"/>
+  <path class="link dash c2" d="M432.0,276.0 L450.0,276.0 C499.2,276.0 532.0,325.3 532.0,399.3 L532.0,399.3 M532.0,419.3 L532.0,419.3 C532.0,432.2 539.2,440.8 550.0,440.8 L568.0,440.8" marker-end="url(#a-c2)"/><circle class="start h-c2" cx="432.0" cy="276.0" r="3.2"/>
   <path class="link c3" d="M383.4,514.0 L383.4,534.0 M383.4,554.0 L383.4,598.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="383.4" cy="514.0" r="3.2"/>
-  <path class="link c3" d="M432.0,466.0 L477.0,466.0 M523.0,466.0 L568.0,466.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="466.0" r="3.2"/>
+  <path class="link c3" d="M432.0,466.0 L485.2,466.0 M531.2,466.0 L568.0,466.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="432.0" cy="466.0" r="3.2"/>
   <path class="link c6" d="M383.4,694.0 L383.4,714.0 M383.4,734.0 L383.4,778.0" marker-end="url(#a-c6)"/><circle class="start h-c6" cx="383.4" cy="694.0" r="3.2"/>
-  <path class="link c1" d="M432.0,793.2 C459.2,793.2 459.2,587.9 459.2,382.5 M459.2,362.5 C459.2,317.8 459.2,273.0 568.0,273.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="793.2" r="3.2"/>
-  <path class="link c1" d="M432.0,816.0 C534.3,816.0 534.3,672.3 534.3,528.5 M534.3,508.5 C534.3,496.3 534.3,484.0 568.0,484.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="816.0" r="3.2"/>
-  <path class="link c1" d="M432.0,838.8 C486.4,838.8 486.4,785.1 486.4,731.4 M486.4,711.4 C486.4,657.7 486.4,604.0 568.0,604.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="838.8" r="3.2"/>
+  <path class="link c1" d="M432.0,793.2 L450.0,793.2 C460.8,793.2 468.0,781.7 468.0,764.4 L468.0,382.5 M468.0,362.5 L468.0,362.5 C468.0,308.8 500.8,273.0 550.0,273.0 L568.0,273.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="793.2" r="3.2"/>
+  <path class="link c1" d="M432.0,838.8 L450.0,838.8 C499.2,838.8 532.0,786.3 532.0,707.6 L532.0,530.9 M532.0,510.9 L532.0,510.9 C532.0,494.8 539.2,484.0 550.0,484.0 L568.0,484.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="838.8" r="3.2"/>
+  <path class="link c1" d="M432.0,816.0 L450.0,816.0 C478.4,816.0 497.3,785.7 497.3,740.4 L497.3,720.0 M497.3,700.0 L497.3,688.4 C497.3,637.7 518.4,604.0 550.0,604.0 L568.0,604.0" marker-end="url(#a-c1)"/><circle class="start h-c1" cx="432.0" cy="816.0" r="3.2"/>
   <path class="link c0" d="M843.4,652.0 L843.4,672.0 M843.4,692.0 L843.4,736.0" marker-end="url(#a-c0)"/><circle class="start h-c0" cx="843.4" cy="652.0" r="3.2"/>
-  <path class="link c3" d="M108.0,475.6 C34.6,475.6 52.9,555.7 52.9,635.8 M52.9,655.8 C52.9,735.9 34.6,816.0 108.0,816.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="475.6" r="3.2"/>
+  <path class="link c3" d="M108.0,475.6 L90.0,475.6 C67.8,475.6 52.9,499.3 52.9,534.9 L52.9,635.8 M52.9,655.8 L52.9,756.7 C52.9,792.3 67.8,816.0 90.0,816.0 L108.0,816.0" marker-end="url(#a-c3)"/><circle class="start h-c3" cx="108.0" cy="475.6" r="3.2"/>
   <text class="lbl t-c2" x="383.4" y="367.6" text-anchor="middle">starts</text>
-  <rect class="lbl-bg" x="503.9" y="399.3" width="40.0" height="20.0"/><text class="lbl t-c2" x="523.9" y="412.9" text-anchor="middle">feeds</text>
+  <rect class="lbl-bg" x="512.0" y="399.3" width="40.0" height="20.0"/><text class="lbl t-c2" x="532.0" y="412.9" text-anchor="middle">feeds</text>
   <text class="lbl t-c3" x="383.4" y="547.6" text-anchor="middle">send actions</text>
-  <rect class="lbl-bg" x="477.0" y="457.0" width="46.0" height="18"/><text class="lbl t-c3" x="500.0" y="469.6" text-anchor="middle">watch</text>
+  <rect class="lbl-bg" x="485.2" y="457.0" width="46.0" height="18"/><text class="lbl t-c3" x="508.2" y="469.6" text-anchor="middle">watch</text>
   <text class="lbl t-c6" x="383.4" y="727.6" text-anchor="middle">reads and saves</text>
-  <rect class="lbl-bg" x="409.2" y="362.5" width="100.0" height="20.0"/><text class="lbl t-c1" x="459.2" y="376.1" text-anchor="middle">reads and writes</text>
-  <rect class="lbl-bg" x="511.3" y="508.5" width="46.0" height="20.0"/><text class="lbl t-c1" x="534.3" y="522.1" text-anchor="middle">checks</text>
-  <rect class="lbl-bg" x="466.4" y="711.4" width="40.0" height="20.0"/><text class="lbl t-c1" x="486.4" y="725.0" text-anchor="middle">syncs</text>
+  <rect class="lbl-bg" x="418.0" y="362.5" width="100.0" height="20.0"/><text class="lbl t-c1" x="468.0" y="376.1" text-anchor="middle">reads and writes</text>
+  <rect class="lbl-bg" x="509.0" y="510.9" width="46.0" height="20.0"/><text class="lbl t-c1" x="532.0" y="524.5" text-anchor="middle">checks</text>
+  <rect class="lbl-bg" x="477.3" y="700.0" width="40.0" height="20.0"/><text class="lbl t-c1" x="497.3" y="713.6" text-anchor="middle">syncs</text>
   <text class="lbl t-c0" x="843.4" y="685.6" text-anchor="middle">HTTPS</text>
   <rect class="lbl-bg" x="32.9" y="635.8" width="40.0" height="20.0"/><text class="lbl t-c3" x="52.9" y="649.4" text-anchor="middle">watch</text>
   <rect class="band" x="16" y="904" width="888" height="120" rx="14"/>
