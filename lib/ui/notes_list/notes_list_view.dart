@@ -164,22 +164,31 @@ class _NotesBody extends StatelessWidget {
   Widget build(BuildContext context) {
     if (notes.isEmpty) {
       final scheme = Theme.of(context).colorScheme;
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.edit_note, size: 72, color: scheme.primary),
-            const SizedBox(height: 12),
-            Text(
-              'No notes yet',
-              style: TextStyle(fontSize: 18, color: scheme.onSurface),
+      // Centered when there is room, scrollable when a short screen or large
+      // text would otherwise overflow it.
+      return LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.edit_note, size: 72, color: scheme.primary),
+                  const SizedBox(height: 12),
+                  Text(
+                    'No notes yet',
+                    style: TextStyle(fontSize: 18, color: scheme.onSurface),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Tap + to write your first one',
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Tap + to write your first one',
-              style: TextStyle(color: scheme.onSurfaceVariant),
-            ),
-          ],
+          ),
         ),
       );
     }

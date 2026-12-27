@@ -13,8 +13,9 @@ void main() {
   // tests are not entangled with background syncing.
   Future<void> withList(
     WidgetTester tester,
-    Future<void> Function(ProviderContainer container) body,
-  ) async {
+    Future<void> Function(ProviderContainer container) body, {
+    TextScaler textScaler = TextScaler.noScaling,
+  }) async {
     final db = DatabaseService.memory();
     await tester.runAsync(() async {
       await tester.pumpWidget(
@@ -25,7 +26,14 @@ void main() {
               (ref) => ConnectivityService(online: false),
             ),
           ],
-          child: const MaterialApp(home: NotesListView()),
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+                child: const NotesListView(),
+              ),
+            ),
+          ),
         ),
       );
       final container = ProviderScope.containerOf(
@@ -103,6 +111,22 @@ void main() {
           .first;
       expect(notes.map((n) => n.text), contains('Buy milk'));
     });
+  });
+
+  testWidgets('the empty state holds in landscape at large text', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(740, 360));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await withList(tester, (container) async {
+      await container.read(noteRepositoryProvider).watchNotes().first;
+      await tester.pump();
+
+      // Connectivity is offline here, so the banner and the empty state
+      // render together; neither overflows the short landscape frame.
+      expect(find.text('No notes yet'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }, textScaler: const TextScaler.linear(3));
   });
 
   testWidgets('announces an offline banner to screen readers', (tester) async {
