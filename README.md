@@ -1,6 +1,6 @@
 # Field Notes
 
-**Write notes with no connection: each one is saved on your device first, then synced to a server in the background.**
+**A Flutter app that helps you write notes anywhere, even with no connection.**
 
 [![CI](https://github.com/A-bv/tiny-flutter-notes/actions/workflows/ci.yaml/badge.svg)](https://github.com/A-bv/tiny-flutter-notes/actions/workflows/ci.yaml)
 ![Flutter 3.44](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)
@@ -9,7 +9,7 @@
 [![style: very good analysis](https://img.shields.io/badge/style-very__good__analysis-B22C89)](https://pub.dev/packages/very_good_analysis)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-Field Notes is a Flutter app kept deliberately tiny, so the whole codebase is readable in one sitting.
+A side project to explore cross-platform development: one codebase runs on iPhone and Android.
 
 ![Field Notes](.github/field-notes-og.png)
 
@@ -21,9 +21,11 @@ Field Notes is a Flutter app kept deliberately tiny, so the whole codebase is re
 
 ## Features
 
-- **Background sync:** notes written offline upload once the device is back online. A deleted note disappears at once and is removed from the server later.
-- **Connection-aware:** one banner shows when the device is offline, another when a sync fails.
-- **Light and dark themes:** they follow the system setting.
+- **Write offline:** each note is saved on your device first.
+- **Sync later:** your notes reach the server when the connection is back.
+- **Stay informed:** a banner tells you when you are offline or a sync has failed.
+
+By default the server is simulated, so the app runs with no setup. You can also connect [your own](docs/server-contract.md). The [design decisions](docs/decisions.md) explain the limits of the sync.
 
 ## Architecture
 
@@ -116,6 +118,22 @@ On the diagram, the Screens are the Views.
 - **One sync at a time:** sync passes run one after another, so two syncs never upload the same note at the same time.
 - **Sync errors:** a note the server refuses stays pending and does not block the others.
 
+## Tests
+
+- **Unit tests:** the rules, the database, the sync and the logic behind each screen.
+- **Widget tests:** what each screen shows, and what a screen reader announces.
+- **Golden tests:** a note compared with a recorded picture.
+- **End-to-end test:** writing a note and seeing it in the list, in the running app.
+- **CI:** GitHub Actions runs them all, and requires tests to cover at least 85% of the code.
+
+Most of the app was written test-first. The [build log](docs/build-log.md) shows each step.
+
+## Accessibility
+
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+
+**To reach 2/3:** check contrast, large text, keyboard use and the other criteria on screen.
+
 ## Build & run
 
 Requires Flutter 3.44 or later.
@@ -127,36 +145,25 @@ flutter pub get
 flutter run
 ```
 
-It runs against an in-memory fake server, so it needs no setup. The generated files (`*.g.dart`) are committed. Regenerate them only after changing a model, a provider or the database:
+To run the tests:
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+flutter test
 ```
 
-To use your own server, which needs the three routes of the [server contract](docs/server-contract.md):
+The end-to-end test needs a device or an emulator:
+
+```bash
+flutter test integration_test
+```
+
+To connect your own server:
 
 ```bash
 flutter run --dart-define=API_URL=https://your-server
 ```
 
-To build the app from scratch, step by step, follow the [build guide](docs/BUILD_GUIDE.md).
-
-## Tests
-
-- **Unit tests:** the domain, the database, the repository, the serializer and the view models, against a real in-memory database.
-- **Widget tests:** each screen state, delete, the banners, and what a screen reader announces.
-- **Golden tests:** a note row in each sync state, compared with a recorded picture.
-- **End-to-end test:** writing a note and seeing it in the list, through the running app.
-- **CI:** it runs all of them, the last one on an Android emulator, and fails when less than 85% of the hand-written code is covered.
-- **Run:** `flutter test` for the first three, and `flutter test integration_test` on a device or emulator for the last one.
-
-Most of the app was written test-first, in small steps you can follow in the git history and the [build log](docs/build-log.md). The [quality checklist](docs/quality-checklist.md) shows how it measures up.
-
-## Accessibility
-
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
-
-**To reach 2/3:** check contrast, large text, keyboard use and the other criteria on screen.
+To build the app yourself, step by step, follow the [build guide](docs/BUILD_GUIDE.md).
 
 ## Author
 
