@@ -46,7 +46,11 @@ class NotesListView extends ConsumerWidget {
                     unawaited(_confirmDelete(context, ref, note)),
               ),
               AsyncError() => const _ErrorState(),
-              _ => const Center(child: CircularProgressIndicator()),
+              _ => const Center(
+                child: CircularProgressIndicator(
+                  semanticsLabel: 'Loading your notes',
+                ),
+              ),
             },
           ),
         ],
