@@ -51,40 +51,42 @@ class _NoteCreateViewState extends ConsumerState<NoteCreateView> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('New note')),
-      // The field fills the body and scrolls inside once the note is long.
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: TextField(
-            controller: _controller,
-            autofocus: true,
-            maxLines: null,
-            expands: true,
-            textAlignVertical: TextAlignVertical.top,
-            decoration: const InputDecoration(
-              hintText: 'Write a note…',
-              border: OutlineInputBorder(),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Fill the space between the app bar and Save, and scroll inside
+            // once the note is long, so Save stays on screen.
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                autofocus: true,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                decoration: const InputDecoration(
+                  hintText: 'Write a note…',
+                  border: OutlineInputBorder(),
+                ),
+              ),
             ),
-          ),
+            const SizedBox(height: 16),
+            // Rebuilds on each keystroke so Save enables and disables with
+            // the field; it is also disabled while a save is in flight.
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _controller,
+              builder: (context, value, _) {
+                final canSave = value.text.trim().isNotEmpty && !saving;
+                return FilledButton(
+                  onPressed: canSave ? _save : null,
+                  child: const Text('Save'),
+                );
+              },
+            ),
+          ],
         ),
       ),
-      // Save sits in a footer the Scaffold keeps above the keyboard, so a
-      // long note or a short landscape screen can never push it off screen.
-      persistentFooterButtons: [
-        ValueListenableBuilder<TextEditingValue>(
-          valueListenable: _controller,
-          builder: (context, value, _) {
-            final canSave = value.text.trim().isNotEmpty && !saving;
-            return SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: canSave ? _save : null,
-                child: const Text('Save'),
-              ),
-            );
-          },
-        ),
-      ],
     );
   }
 }
