@@ -29,20 +29,18 @@ By default the server is simulated, so the app runs with no setup. You can also 
 
 ## Architecture
 
-The app follows MVVM with a Repository, the architecture [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends.
-
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="Architecture diagram: when the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel and watch the Connection monitor and the Repository. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="MVVM architecture diagram: when the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel and watch the Connection monitor and the Repository. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
     </picture>
   </a>
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen). The **Repository** is the one place that reads and saves the data.
+MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen). The **Repository** is the one place that reads and saves the data. [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends this architecture.
 
 <details>
 <summary><b>Built with</b></summary>
@@ -88,11 +86,6 @@ The app saves on the device first, and talks to the server later.
 
 - **How:** the screens show what is in the **Local store**. When there is a connection, the **Repository** sends the changes to the server and fetches what is missing.
 - **Why:** the user can keep working without a connection.
-
-### Screens
-
-- **Riverpod:** a screen redraws when the data in its **ViewModel** changes.
-- **Drift:** the database tells the app when its data changes, e.g. the list updates by itself when a note is synced.
 
 ### Dependency injection
 
