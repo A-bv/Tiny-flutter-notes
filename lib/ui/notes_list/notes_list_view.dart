@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:field_notes/data/providers.dart';
 import 'package:field_notes/domain/models/note.dart';
+import 'package:field_notes/ui/core/focus_ring.dart';
 import 'package:field_notes/ui/note_create/note_create_view.dart';
 import 'package:field_notes/ui/notes_list/note_list_item.dart';
 import 'package:field_notes/ui/notes_list/notes_list_viewmodel.dart';
@@ -75,9 +76,11 @@ class NotesListView extends ConsumerWidget {
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancel'),
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+          FocusRing(
+            child: FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Delete'),
+            ),
           ),
         ],
       ),

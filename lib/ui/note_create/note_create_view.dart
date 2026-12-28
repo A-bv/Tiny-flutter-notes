@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:field_notes/ui/core/focus_ring.dart';
 import 'package:field_notes/ui/note_create/note_create_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -64,9 +65,11 @@ class _NoteCreateViewState extends ConsumerState<NoteCreateView> {
                 valueListenable: _controller,
                 builder: (context, value, _) {
                   final canSave = value.text.trim().isNotEmpty && !saving;
-                  return FilledButton(
-                    onPressed: canSave ? _save : null,
-                    child: const Text('Save'),
+                  return FocusRing(
+                    child: FilledButton(
+                      onPressed: canSave ? _save : null,
+                      child: const Text('Save'),
+                    ),
                   );
                 },
               ),

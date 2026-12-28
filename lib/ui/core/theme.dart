@@ -20,6 +20,19 @@ abstract final class AppTheme {
       seedColor: _seed,
       brightness: brightness,
     );
+    // A 2px outline shown only while a control holds keyboard focus, so the
+    // focused control is clear to keyboard and switch users (WCAG 1.4.11).
+    // Nothing changes on hover, press, or touch. Text and icon buttons are
+    // transparent, so a green primary outline reads against the surface on
+    // both sides. Filled buttons carry their own fill, where a touching
+    // outline would blend in, so they use [FocusRing] instead, which holds
+    // the outline clear of the fill with a gap.
+    WidgetStateProperty<BorderSide?> focusOutline(Color color) =>
+        WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.focused)
+              ? BorderSide(color: color, width: 2)
+              : null,
+        );
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
@@ -32,6 +45,12 @@ abstract final class AppTheme {
           fontSize: 20,
           fontWeight: FontWeight.w600,
         ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(side: focusOutline(scheme.primary)),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(side: focusOutline(scheme.primary)),
       ),
     );
   }
