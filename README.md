@@ -113,9 +113,9 @@ Most of the app was written test-first. The [build log](docs/build-log.md) shows
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, one still open.
 
-**To reach 2/3:** check contrast, large text, keyboard use and the other criteria on screen.
+**To reach 3/3:** make the keyboard highlight easier to see, then listen to the app with VoiceOver.
 
 ## Build & run
 
