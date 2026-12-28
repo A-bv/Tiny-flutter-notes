@@ -50,9 +50,9 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 | Part | Name | Used for | From |
 | --- | --- | --- | --- |
 | App, ViewModel | [Riverpod](https://pub.dev/packages/flutter_riverpod) | dependency injection and screen updates | Community |
+| App | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | noticing a lost connection | Community |
 | Repository | [uuid](https://pub.dev/packages/uuid) | a unique id for each note | Community |
 | Local store | [Drift](https://pub.dev/packages/drift) | the database | Community |
-| Connection monitor | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | noticing a lost connection | Community |
 | Service | [dio](https://pub.dev/packages/dio) | the calls to the server | Community |
 | Web API | [a server of your own](docs/server-contract.md), simulated by default | the synced notes | You |
 
