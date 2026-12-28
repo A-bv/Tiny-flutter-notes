@@ -6,20 +6,12 @@ import 'package:field_notes/ui/core/theme.dart';
 import 'package:field_notes/ui/notes_list/notes_list_view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<void> main() async {
-  // Needed before touching platform channels like SystemChrome below.
+  // Binds platform channels before the connectivity read below runs.
   WidgetsFlutterBinding.ensureInitialized();
   installErrorHandlers();
-  // A single-column phone app: lock it to portrait rather than maintain
-  // a landscape layout we do not need.
-  unawaited(
-    SystemChrome.setPreferredOrientations(<DeviceOrientation>[
-      DeviceOrientation.portraitUp,
-    ]),
-  );
   // Own the provider container here and seed the real connectivity state
   // into its service before the first frame, so an app launched offline
   // shows the offline banner at once; tests leave the service plain.
