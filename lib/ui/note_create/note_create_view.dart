@@ -50,41 +50,45 @@ class _NoteCreateViewState extends ConsumerState<NoteCreateView> {
     final saving = ref.watch(noteCreateViewModelProvider).isLoading;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('New note')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Fill the space between the app bar and Save, and scroll inside
-            // once the note is long, so Save stays on screen.
-            Expanded(
-              child: TextField(
-                controller: _controller,
-                autofocus: true,
-                maxLines: null,
-                expands: true,
-                textAlignVertical: TextAlignVertical.top,
-                decoration: const InputDecoration(
-                  hintText: 'Write a note…',
-                  border: OutlineInputBorder(),
-                ),
+      appBar: AppBar(
+        title: const Text('New note'),
+        // Save lives in the app bar so the keyboard never covers it and it
+        // stays reachable in any orientation, leaving the field all the room.
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Center(
+              // Rebuilds on each keystroke so Save enables and disables with
+              // the field; it is also disabled while a save is in flight.
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _controller,
+                builder: (context, value, _) {
+                  final canSave = value.text.trim().isNotEmpty && !saving;
+                  return FilledButton(
+                    onPressed: canSave ? _save : null,
+                    child: const Text('Save'),
+                  );
+                },
               ),
             ),
-            const SizedBox(height: 16),
-            // Rebuilds on each keystroke so Save enables and disables with
-            // the field; it is also disabled while a save is in flight.
-            ValueListenableBuilder<TextEditingValue>(
-              valueListenable: _controller,
-              builder: (context, value, _) {
-                final canSave = value.text.trim().isNotEmpty && !saving;
-                return FilledButton(
-                  onPressed: canSave ? _save : null,
-                  child: const Text('Save'),
-                );
-              },
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          // The field fills the body and scrolls inside once the note is long.
+          child: TextField(
+            controller: _controller,
+            autofocus: true,
+            maxLines: null,
+            expands: true,
+            textAlignVertical: TextAlignVertical.top,
+            decoration: const InputDecoration(
+              hintText: 'Write a note…',
+              border: OutlineInputBorder(),
             ),
-          ],
+          ),
         ),
       ),
     );

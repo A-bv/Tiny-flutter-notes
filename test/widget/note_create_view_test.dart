@@ -102,24 +102,63 @@ void main() {
     expect(vm.saved, [longNote]);
   });
 
-  testWidgets('the open keyboard never covers Save', (tester) async {
-    tester.view
-      ..devicePixelRatio = 1
-      ..physicalSize = const Size(390, 844)
-      ..viewInsets = const FakeViewPadding(bottom: 336);
+  testWidgets('the open keyboard never covers Save, upright and sideways', (
+    tester,
+  ) async {
     addTearDown(tester.view.reset);
 
-    final vm = _RecordingViewModel();
+    Future<void> pumpWith(Size size, double keyboard) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = size
+        ..viewInsets = FakeViewPadding(bottom: keyboard);
+      await tester.pumpWidget(
+        const ProviderScope(child: MaterialApp(home: NoteCreateView())),
+      );
+      await tester.enterText(find.byType(TextField), 'Buy milk');
+      await tester.pump();
+    }
+
+    // Upright: a tall phone with a tall keyboard.
+    await pumpWith(const Size(390, 844), 336);
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(find.widgetWithText(FilledButton, 'Save')).bottom,
+      lessThanOrEqualTo(844 - 336),
+    );
+
+    // Sideways on a small screen: little height, a wide keyboard.
+    await pumpWith(const Size(844, 390), 240);
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(find.widgetWithText(FilledButton, 'Save')).bottom,
+      lessThanOrEqualTo(390 - 240),
+    );
+  });
+
+  testWidgets('Save survives the largest text size without overflow', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [noteCreateViewModelProvider.overrideWith(() => vm)],
-        child: const MaterialApp(home: NoteCreateView()),
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(3)),
+              child: const NoteCreateView(),
+            ),
+          ),
+        ),
       ),
     );
-    await tester.enterText(find.byType(TextField), 'Buy milk');
     await tester.pump();
 
-    final save = tester.getRect(find.widgetWithText(FilledButton, 'Save'));
-    expect(save.bottom, lessThanOrEqualTo(844 - 336));
+    expect(tester.takeException(), isNull);
+    expect(find.widgetWithText(FilledButton, 'Save'), findsOneWidget);
   });
 }
