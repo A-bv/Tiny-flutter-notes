@@ -16,7 +16,7 @@ A side project to explore cross-platform development: one codebase runs on iPhon
 <p align="center">
   <img src=".github/screenshots/notes-list.png" width="280" alt="Notes list, each note synced from the server">
   &nbsp;&nbsp;&nbsp;
-  <img src=".github/screenshots/new-note.png" width="280" alt="The new-note screen">
+  <img src=".github/screenshots/new-note.png" width="280" alt="The new-note screen, with Save at the top and a text field that fills the screen">
 </p>
 
 ## Features
