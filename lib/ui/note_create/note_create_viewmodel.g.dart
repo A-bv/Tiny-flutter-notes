@@ -60,7 +60,7 @@ final class NoteCreateViewModelProvider
 }
 
 String _$noteCreateViewModelHash() =>
-    r'349d68e920623444f4954cabdbfd831b3828270b';
+    r'1bad42f77958761c0568a722dfdb48092f131e81';
 
 /// The view model for the create-note screen.
 ///
