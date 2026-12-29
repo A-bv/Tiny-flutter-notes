@@ -66,6 +66,9 @@ class NotesListView extends ConsumerWidget {
     WidgetRef ref,
     Note note,
   ) async {
+    // Captured before any await, so the failure message can be shown without
+    // touching a possibly-gone context afterwards.
+    final messenger = ScaffoldMessenger.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -86,7 +89,17 @@ class NotesListView extends ConsumerWidget {
       ),
     );
     if (confirmed ?? false) {
-      await ref.read(notesListViewModelProvider.notifier).delete(note);
+      try {
+        await ref.read(notesListViewModelProvider.notifier).delete(note);
+      } on Object {
+        // A delete can fail on the device; tell the user instead of letting
+        // it disappear into the log while the note stays on screen.
+        messenger.showSnackBar(
+          const SnackBar(
+            content: Text("Couldn't delete your note. Please try again."),
+          ),
+        );
+      }
     }
   }
 }
