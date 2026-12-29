@@ -317,6 +317,22 @@ void main() {
 
     expect(api.uploaded.map((n) => n.text), contains('good'));
   });
+
+  test('notes made in the same second still read newest first', () async {
+    // createdAt is stored at second precision, so these three tie on it and
+    // the id breaks the tie. The small gaps only keep the ids in distinct
+    // milliseconds; a random (v4) id would still shuffle them.
+    connectivity.isOnline = false;
+    final repo = makeRepository();
+    await repo.createNote('one');
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    await repo.createNote('two');
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    await repo.createNote('three');
+
+    final texts = (await repo.watchNotes().first).map((n) => n.text).toList();
+    expect(texts, ['three', 'two', 'one']);
+  });
 }
 
 /// A [NoteApi] whose [upload] blocks on a gate, so a test can hold a note

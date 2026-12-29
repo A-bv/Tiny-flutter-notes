@@ -45,8 +45,10 @@ class DatabaseService extends _$DatabaseService {
   /// Streams every stored note as raw rows, newest first; the
   /// repository maps them to the shared domain `Note`.
   ///
-  /// The row id breaks createdAt ties, so notes written in the same second
-  /// keep a stable order instead of shuffling between reads.
+  /// createdAt is stored at second precision, so notes written in the same
+  /// second tie on it and the id breaks the tie. The repository mints
+  /// time-ordered ids (UUID v7), so that tie-break still reads newest first
+  /// instead of shuffling.
   Stream<List<LocalNote>> watchNotes() {
     return (select(localNotes)..orderBy([
           (n) => OrderingTerm.desc(n.createdAt),

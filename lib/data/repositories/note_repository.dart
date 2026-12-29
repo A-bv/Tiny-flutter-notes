@@ -65,9 +65,11 @@ class NoteRepository {
       throw ArgumentError.value(text, 'text', 'A note cannot be empty');
     }
     final note = Note(
-      // A UUID, not a timestamp: two notes created in the same
-      // microsecond would otherwise share an id and overwrite each other.
-      id: _uuid.v4(),
+      // A time-ordered UUID (v7): its leading bits are the creation time, so
+      // ids sort in creation order. The stored createdAt has only second
+      // precision, so two notes written in the same second tie on it; this id
+      // then breaks the tie newest-first instead of at random (v4 would).
+      id: _uuid.v7(),
       text: body,
       createdAt: DateTime.now(),
       syncStatus: SyncStatus.pending,
