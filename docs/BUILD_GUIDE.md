@@ -82,8 +82,8 @@ its dependency list, grow one honest step at a time.
 10. **Golden + E2E:** an Alchemist golden for the list item and an
     `integration_test` that creates a note through the real app.
 11. **Robustness:** global error handlers so nothing fails silently.
-12. **Docs (non-TDD):** this guide, the README, decisions, and the
-    quality checklist, written last, describing what exists.
+12. **Docs (non-TDD):** this guide, the README, and the decisions record,
+    written last, describing what exists.
 
 ## How to follow along
 

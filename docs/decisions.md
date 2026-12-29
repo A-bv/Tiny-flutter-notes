@@ -21,10 +21,13 @@ belongs on the record.
   asserting the `isLiveRegion` semantics flag on both banners.
 - System font scaling is respected (nothing overrides the text scaler).
 
+- Contrast meets WCAG 2.1 AA: text uses the Material 3 scheme's paired
+  on-colours, and the keyboard focus outline is unit-tested at or above the
+  3:1 non-text minimum on every surface it sits on.
+
 **What a full pass would add:** `SemanticsRole` annotations, a real
-VoiceOver/TalkBack walkthrough, a contrast audit, and tap-target
-measurements, polish on a working baseline, scheduled with real users,
-not a skipped topic.
+VoiceOver/TalkBack walkthrough, and tap-target measurements, polish on a
+working baseline, scheduled with real users, not a skipped topic.
 
 ## Internationalization (i18n): structure-ready, not implemented
 
