@@ -19,9 +19,11 @@ class NoteRepository {
     required DatabaseService database,
     required NoteApi api,
     required ConnectivityService connectivity,
+    Duration retryDelay = const Duration(seconds: 30),
   }) : _db = database,
        _api = api,
-       _connectivity = connectivity {
+       _connectivity = connectivity,
+       _retryDelay = retryDelay {
     _connectivitySub = _connectivity.onStatusChange.listen((online) {
       if (online) unawaited(syncPending());
     });
@@ -35,7 +37,12 @@ class NoteRepository {
   final ConnectivityService _connectivity;
   final Uuid _uuid = const Uuid();
 
+  /// How long to wait before retrying a pass that failed while online.
+  /// Injectable so tests can drive the retry without a real-time wait.
+  final Duration _retryDelay;
+
   StreamSubscription<bool>? _connectivitySub;
+  Timer? _retryTimer;
   Future<void> _syncQueue = Future<void>.value();
   final StreamController<String?> _syncErrors =
       StreamController<String?>.broadcast();
@@ -155,19 +162,31 @@ class NoteRepository {
     } on Object {
       // Anything unexpected (a database fault, a bug) must not become an
       // uncaught async error. Surface a generic message and retry later.
-      failure =
-          'Sync failed. It will retry when you reconnect or make a change.';
+      failure = 'Sync failed. It will try again soon.';
     }
     _report(failure);
   }
 
   void _report(String? message) {
-    if (!_syncErrors.isClosed) _syncErrors.add(message);
+    // A pass can finish after dispose(): bail out so a late failure neither
+    // touches the closed error stream nor arms a retry, which would otherwise
+    // run a sync on a closed database. isClosed is the disposed marker.
+    if (_syncErrors.isClosed) return;
+    _syncErrors.add(message);
+    // A pass that fails while the device stays online would otherwise never
+    // retry: no reconnection and no new write is coming to trigger one. Arm a
+    // single delayed retry; the next pass clears it on success or re-arms it
+    // while the server is still down. Cancelled first so retries never stack.
+    _retryTimer?.cancel();
+    if (message != null && _connectivity.isOnline) {
+      _retryTimer = Timer(_retryDelay, () => unawaited(syncPending()));
+    }
   }
 
-  /// Cancels the connectivity subscription and closes the error stream.
-  /// Called when the owning provider is disposed.
+  /// Cancels the connectivity subscription, any pending retry, and closes the
+  /// error stream. Called when the owning provider is disposed.
   void dispose() {
+    _retryTimer?.cancel();
     unawaited(_connectivitySub?.cancel());
     unawaited(_syncErrors.close());
   }

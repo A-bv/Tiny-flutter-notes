@@ -333,6 +333,60 @@ void main() {
     final texts = (await repo.watchNotes().first).map((n) => n.text).toList();
     expect(texts, ['three', 'two', 'one']);
   });
+
+  test('a sync that fails while online retries on its own', () async {
+    // No reconnection and no new write will follow, so only an automatic
+    // retry can clear the backlog. A short delay drives it without real time.
+    connectivity.isOnline = false;
+    final repo = NoteRepository(
+      database: db,
+      api: api,
+      connectivity: connectivity,
+      retryDelay: const Duration(milliseconds: 20),
+    );
+    addTearDown(repo.dispose);
+    await repo.createNote('Buy milk'); // pending while offline
+
+    api.failure = const ApiException('Server down');
+    connectivity.isOnline = true;
+    await repo.syncPending(); // this pass fails and arms a retry
+    expect(api.uploaded, isEmpty);
+
+    api.failure = null; // the server recovers; the user does nothing
+    final deadline = DateTime.now().add(const Duration(seconds: 2));
+    while (api.uploaded.isEmpty && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      await pumpEventQueue();
+    }
+
+    expect(api.uploaded.single.text, 'Buy milk');
+  });
+
+  test('a pass that fails after dispose schedules no retry', () async {
+    final gate = Completer<void>();
+    final api = _GateThenFailApi(gate.future);
+    // Start offline so neither construction nor createNote syncs; then one
+    // reconnect triggers exactly one pass, which parks in the gated upload.
+    connectivity.isOnline = false;
+    final repo = NoteRepository(
+      database: db,
+      api: api,
+      connectivity: connectivity,
+      retryDelay: const Duration(milliseconds: 10),
+    );
+    await repo.createNote('Buy milk'); // pending while offline, no pass
+    connectivity.isOnline = true; // one pass starts and parks in the upload
+    await pumpEventQueue();
+    expect(api.uploadStarted, 1);
+
+    repo.dispose(); // dispose while the pass is still parked
+    gate.complete(); // the parked upload now runs and fails, after dispose
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    await pumpEventQueue();
+
+    // No retry was armed, so nothing was sent on the disposed repository.
+    expect(api.uploadStarted, 1);
+  });
 }
 
 /// A [NoteApi] whose [upload] blocks on a gate, so a test can hold a note
@@ -402,4 +456,29 @@ class _StoreThenFailApi implements NoteApi {
 
   @override
   Future<List<Note>> fetchAll() async => List<Note>.of(remote);
+}
+
+/// A [NoteApi] whose [upload] blocks on a gate and then always fails, counting
+/// how many times it was entered, so a test can fail a pass after dispose and
+/// prove no retry runs.
+class _GateThenFailApi implements NoteApi {
+  _GateThenFailApi(this._gate);
+
+  final Future<void> _gate;
+
+  /// How many times [upload] was called — a retry would raise this past one.
+  int uploadStarted = 0;
+
+  @override
+  Future<void> upload(Note note) async {
+    uploadStarted++;
+    await _gate;
+    throw const ApiException('still down');
+  }
+
+  @override
+  Future<void> delete(String id) async {}
+
+  @override
+  Future<List<Note>> fetchAll() async => const <Note>[];
 }
