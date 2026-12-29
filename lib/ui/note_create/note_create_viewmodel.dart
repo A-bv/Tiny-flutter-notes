@@ -22,8 +22,13 @@ class NoteCreateViewModel extends _$NoteCreateViewModel {
   Future<void> save(String text) async {
     if (state.isLoading) return;
     state = const AsyncLoading<void>();
-    state = await AsyncValue.guard(
+    final result = await AsyncValue.guard(
       () => ref.read(noteRepositoryProvider).createNote(text),
     );
+    // The user may have left the screen while the save ran, disposing this
+    // view model. Writing its state then throws; skip it — the note is
+    // already saved locally, so there is nothing left to report.
+    if (!ref.mounted) return;
+    state = result;
   }
 }
