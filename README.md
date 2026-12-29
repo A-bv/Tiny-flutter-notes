@@ -33,7 +33,7 @@ By default the server is simulated, so the app runs with no setup. You can also 
   <a href="docs/architecture-dark.png">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-      <img src="docs/architecture-light.png" width="100%" alt="MVVM architecture diagram: when the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel and watch the Connection monitor and the Repository. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
+      <img src="docs/architecture-light.png" width="100%" alt="MVVM architecture diagram: when the app starts, the App starts the Views and feeds the Connection monitor. Views send actions to their ViewModel, watch the Connection monitor, and watch the Repository for sync errors. The ViewModel reads and saves through the Repository. The Repository reads and writes the Local store, checks the Connection monitor and syncs through the Service. The Service calls the Web API over HTTPS.">
     </picture>
   </a>
   <br>
@@ -47,7 +47,7 @@ MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewMo
 
 | Part | Name | Used for | From |
 | --- | --- | --- | --- |
-| App, ViewModel | [Riverpod](https://pub.dev/packages/flutter_riverpod) | dependency injection and screen updates | Community |
+| App, Views, ViewModel | [Riverpod](https://pub.dev/packages/flutter_riverpod) | dependency injection and screen updates | Community |
 | App | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | noticing a lost connection | Community |
 | Repository | [uuid](https://pub.dev/packages/uuid) | a unique id for each note | Community |
 | Local store | [Drift](https://pub.dev/packages/drift) | the database | Community |
