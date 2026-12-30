@@ -2,7 +2,7 @@
 
 **A Flutter app that helps you write notes anywhere, even with no connection.**
 
-[![CI](https://github.com/A-bv/tiny-flutter-notes/actions/workflows/ci.yaml/badge.svg)](https://github.com/A-bv/tiny-flutter-notes/actions/workflows/ci.yaml)
+[![CI](https://github.com/A-bv/Tiny-flutter-notes/actions/workflows/ci.yaml/badge.svg)](https://github.com/A-bv/Tiny-flutter-notes/actions/workflows/ci.yaml)
 ![Flutter 3.44](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)
 ![iOS | Android](https://img.shields.io/badge/platform-iOS%20%7C%20Android-8A8A8A)
 ![Coverage at least 85%](https://img.shields.io/badge/coverage-%E2%89%A585%25-2ea043)
@@ -115,8 +115,8 @@ Most of the app was written test-first. The [build log](docs/build-log.md) shows
 Requires Flutter 3.44 or later.
 
 ```bash
-git clone https://github.com/A-bv/tiny-flutter-notes
-cd tiny-flutter-notes
+git clone https://github.com/A-bv/Tiny-flutter-notes
+cd Tiny-flutter-notes
 flutter pub get
 flutter run
 ```
