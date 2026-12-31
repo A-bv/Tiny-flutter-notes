@@ -29,6 +29,8 @@ By default the server is simulated, so the app runs with no setup. You can also 
 
 ## Architecture
 
+MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen). The **Repository** is the one place that reads and saves the data. [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends this architecture.
+
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
@@ -40,19 +42,48 @@ By default the server is simulated, so the app runs with no setup. You can also 
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
 
-MVVM stands for **Model** (the data), **View** (what the user sees) and **ViewModel** (the logic behind a screen). The **Repository** is the one place that reads and saves the data. [Flutter's guide](https://docs.flutter.dev/app-architecture/guide) recommends this architecture.
-
 <details>
 <summary><b>Built with</b></summary>
 
-| Part | Name | Used for | From |
-| --- | --- | --- | --- |
-| App, Views, ViewModel | [Riverpod](https://pub.dev/packages/flutter_riverpod) | dependency injection and screen updates | Community |
-| App | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | noticing a lost connection | Community |
-| Repository | [uuid](https://pub.dev/packages/uuid) | a unique id for each note | Community |
-| Local store | [Drift](https://pub.dev/packages/drift) | the database | Community |
-| Service | [dio](https://pub.dev/packages/dio) | the calls to the server | Community |
-| Web API | [a server of your own](docs/server-contract.md), simulated by default | the synced notes | You |
+**Library:** imported code the app calls. **External:** a service outside the app.
+
+<table>
+  <tr><th>From</th><th>Kind</th><th>Part</th><th>Name</th><th>Used for</th></tr>
+  <tr>
+    <th rowspan="5">Community</th>
+    <td rowspan="5"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/library-dark.svg"><img src="docs/tags/library-light.svg" alt="Library"></picture></td>
+    <td>App, Views, ViewModel</td>
+    <td><a href="https://pub.dev/packages/flutter_riverpod">Riverpod</a></td>
+    <td>Gives each part what it needs and updates the screens.</td>
+  </tr>
+  <tr>
+    <td>App</td>
+    <td><a href="https://pub.dev/packages/connectivity_plus">connectivity_plus</a></td>
+    <td>Notices when the connection is lost or comes back.</td>
+  </tr>
+  <tr>
+    <td>Repository</td>
+    <td><a href="https://pub.dev/packages/uuid">uuid</a></td>
+    <td>Gives each note a unique id.</td>
+  </tr>
+  <tr>
+    <td>Local store</td>
+    <td><a href="https://pub.dev/packages/drift">Drift</a></td>
+    <td>Saves the notes in a database.</td>
+  </tr>
+  <tr>
+    <td>Service</td>
+    <td><a href="https://pub.dev/packages/dio">dio</a></td>
+    <td>Sends the requests to the server.</td>
+  </tr>
+  <tr>
+    <th>You</th>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/tags/external-dark.svg"><img src="docs/tags/external-light.svg" alt="External"></picture></td>
+    <td>Web API</td>
+    <td><a href="docs/server-contract.md">A server of your own</a></td>
+    <td>Keeps a copy of the notes. Simulated by default.</td>
+  </tr>
+</table>
 
 </details>
 
